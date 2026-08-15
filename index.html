@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Copper &amp; Coal — Restaurant &amp; Sky Bar, Nanded</title>
+<meta name="description" content="Copper &amp; Coal — a rooftop restaurant and sky bar four floors above Nanded. Sushi, dim sum, live coal-fired mains and cocktails, open daily." />
+<meta name="theme-color" content="#120D0B" />
+<meta property="og:title" content="Copper & Coal — Restaurant & Sky Bar, Nanded" />
+<meta property="og:description" content="A rooftop table where slow fire meets the night sky. Sushi, dim sum, live coal-fired mains and cocktails — four floors above Nanded." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --charcoal-950:#120D0B;
+    --charcoal-900:#1B1512;
+    --charcoal-800:#251C17;
+    --charcoal-700:#332721;
+    --copper-500:#BE7248;
+    --copper-400:#CC8459;
+    --copper-300:#D89A73;
+    --ember-500:#F0834D;
+    --ember-300:#FFAA76;
+    --ivory-100:#F5EAE0;
+    --ivory-300:#E4D3C1;
+    --ash-300:#B2A497;
+    --line:rgba(190,114,72,0.28);
+    --container:1180px;
+    --nav-h:84px;
+    --ease-out-expo:cubic-bezier(0.16,1,0.3,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h);}
+  body{
+    margin:0;
+    background:var(--charcoal-950);
+    color:var(--ivory-100);
+    font-family:'Manrope',sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;margin:0;letter-spacing:-0.01em;}
+  p{margin:0;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+
+  ::selection{background:var(--copper-500);color:var(--charcoal-950);}
+
+  :focus-visible{outline:2px solid var(--ember-300);outline-offset:3px;border-radius:2px;}
+
+  .grain{
+    position:fixed;inset:0;z-index:999;pointer-events:none;
+    opacity:0.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .container{max-width:var(--container);margin:0 auto;padding:0 clamp(1.5rem,5vw,3rem);}
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--copper-300);
+    display:inline-flex;align-items:center;gap:0.6em;
+  }
+  .eyebrow::before{content:"";width:1.4em;height:1px;background:var(--copper-500);display:inline-block;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:500;
+    height:var(--nav-h);
+    display:flex;align-items:center;
+    transition:background-color .4s var(--ease-out-expo), border-color .4s var(--ease-out-expo), backdrop-filter .4s;
+    border-bottom:1px solid transparent;
+  }
+  header.nav.is-scrolled{
+    background:rgba(18,13,11,0.82);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    width:100%;max-width:var(--container);margin:0 auto;
+    padding:0 clamp(1.5rem,5vw,3rem);
+    display:flex;align-items:center;justify-content:space-between;gap:2rem;
+  }
+  .brand{
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.28rem;letter-spacing:0.01em;
+    display:flex;align-items:baseline;gap:0.4rem;text-decoration:none;
+  }
+  .brand em{font-style:italic;color:var(--copper-300);font-weight:400;}
+  .nav-links{display:flex;align-items:center;gap:2.1rem;}
+  .nav-links a{
+    text-decoration:none;color:var(--ivory-300);font-size:0.92rem;font-weight:500;
+    position:relative;padding:0.2rem 0;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--ember-300);
+    transition:width .3s var(--ease-out-expo);
+  }
+  .nav-links a:hover::after,.nav-links a:focus-visible::after{width:100%;}
+  .nav-right{display:flex;align-items:center;gap:1.2rem;}
+  .nav-phone{
+    font-family:'Space Mono',monospace;font-size:0.85rem;color:var(--ash-300);text-decoration:none;
+    display:flex;align-items:center;gap:.5rem;
+  }
+  .nav-phone:hover{color:var(--ivory-100);}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    padding:0.85rem 1.7rem;border-radius:2px;font-size:0.88rem;font-weight:700;
+    letter-spacing:0.02em;text-decoration:none;border:1px solid transparent;
+    transition:transform .35s var(--ease-out-expo), box-shadow .35s var(--ease-out-expo), background .35s, border-color .35s;
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--copper-400),var(--ember-500));
+    color:var(--charcoal-950);
+    box-shadow:0 8px 30px -10px rgba(240,131,77,0.55);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(240,131,77,0.75);}
+  .btn-outline{
+    background:transparent;border-color:var(--copper-500);color:var(--ivory-100);
+  }
+  .btn-outline:hover{border-color:var(--ember-300);background:rgba(190,114,72,0.08);transform:translateY(-2px);}
+  .btn-sm{padding:0.65rem 1.2rem;font-size:0.8rem;}
+
+  .hamburger{
+    display:none;width:42px;height:42px;border:1px solid var(--line);background:rgba(255,255,255,0.02);
+    border-radius:2px;position:relative;flex-shrink:0;
+  }
+  .hamburger span{
+    position:absolute;left:11px;right:11px;height:1px;background:var(--ivory-100);
+    transition:transform .3s var(--ease-out-expo), opacity .3s;
+  }
+  .hamburger span:nth-child(1){top:15px;}
+  .hamburger span:nth-child(2){top:21px;}
+  .hamburger span:nth-child(3){top:27px;}
+  .hamburger.is-open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .hamburger.is-open span:nth-child(2){opacity:0;}
+  .hamburger.is-open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed;inset:0;z-index:480;background:rgba(18,13,11,0.98);backdrop-filter:blur(10px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.1rem;
+    opacity:0;pointer-events:none;transition:opacity .35s var(--ease-out-expo);
+  }
+  .mobile-menu.is-open{opacity:1;pointer-events:auto;}
+  .mobile-menu a{font-family:'Fraunces',serif;font-size:1.9rem;color:var(--ivory-100);text-decoration:none;}
+  .mobile-menu .nav-phone{font-size:1rem;margin-top:1rem;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;text-align:center;overflow:hidden;
+    padding-top:var(--nav-h);
+  }
+  .hero-bg{position:absolute;inset:0;z-index:0;}
+  .hero-sky{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(120% 70% at 50% 115%, rgba(240,131,77,0.30), rgba(190,114,72,0.08) 45%, transparent 70%),
+      linear-gradient(180deg, var(--charcoal-950) 0%, #17110D 55%, #1E1611 100%);
+  }
+  .hero-glow{
+    position:absolute;left:50%;bottom:-10%;width:130%;height:60%;transform:translateX(-50%);
+    background:radial-gradient(50% 50% at 50% 100%, rgba(255,170,118,0.35), transparent 70%);
+    filter:blur(10px);
+  }
+  .skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;display:block;}
+  .embers{position:absolute;inset:0;overflow:hidden;}
+  .ember-dot{
+    position:absolute;bottom:-10px;width:var(--s,4px);height:var(--s,4px);border-radius:50%;
+    background:radial-gradient(circle, var(--ember-300), rgba(240,131,77,0));
+    opacity:0;
+    animation:rise var(--dur,9s) linear infinite;
+    animation-delay:var(--delay,0s);
+  }
+  @keyframes rise{
+    0%{opacity:0;transform:translate(0,0);}
+    10%{opacity:.9;}
+    80%{opacity:.5;}
+    100%{opacity:0;transform:translate(var(--drift,20px),-92vh);}
+  }
+
+  .hero-content{position:relative;z-index:2;max-width:840px;padding:0 1.5rem;}
+  .hero-eyebrow{margin-bottom:1.6rem;justify-content:center;opacity:0;}
+  .hero-title{
+    font-size:clamp(3.1rem,9vw,7.2rem);line-height:0.98;color:var(--ivory-100);
+    opacity:0;
+  }
+  .hero-title em{
+    font-style:italic;font-weight:400;
+    background:linear-gradient(120deg,var(--copper-300),var(--ember-300));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-subhead{
+    margin:1.7rem auto 0;max-width:560px;font-size:1.08rem;color:var(--ivory-300);
+    opacity:0;
+  }
+  .hero-cta{
+    margin-top:2.6rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+    opacity:0;
+  }
+  .scroll-cue{
+    position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:.6rem;
+    font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.2em;
+    color:var(--ash-300);text-transform:uppercase;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--copper-500),transparent);
+    animation:scrollcue 2.2s ease-in-out infinite;}
+  @keyframes scrollcue{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{position:relative;padding:clamp(5rem,10vw,8.5rem) 0;}
+  .section-inner{max-width:var(--container);margin:0 auto;padding:0 clamp(1.5rem,5vw,3rem);}
+  .section-head{max-width:640px;}
+  .section-head h2{font-size:clamp(2.1rem,4.4vw,3.3rem);margin-top:0.9rem;color:var(--ivory-100);}
+  .section-head p.lede{margin-top:1.2rem;color:var(--ash-300);font-size:1.05rem;max-width:560px;}
+  .reveal{opacity:0;}
+
+  .divider{
+    position:relative;height:1px;max-width:var(--container);margin:0 auto;background:var(--line);
+  }
+  .divider::before{
+    content:"";position:absolute;left:50%;top:50%;width:180px;height:44px;transform:translate(-50%,-50%);
+    background:radial-gradient(50% 50% at 50% 50%, rgba(240,131,77,0.45), transparent 75%);
+    animation:emberpulse 4.5s ease-in-out infinite;
+  }
+  @keyframes emberpulse{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(0.9);}50%{opacity:1;transform:translate(-50%,-50%) scale(1.08);}}
+
+  /* ---------- STORY ---------- */
+  .story-grid{margin-top:3.2rem;display:grid;grid-template-columns:1.15fr 0.85fr;gap:4rem;align-items:start;}
+  .story-copy p{color:var(--ivory-300);font-size:1.04rem;margin-bottom:1.2rem;}
+  .story-copy p:last-child{margin-bottom:0;}
+  .stat-strip{display:flex;flex-direction:column;gap:0;border-left:1px solid var(--line);padding-left:2.2rem;}
+  .stat{padding:1.4rem 0;border-bottom:1px solid var(--line);}
+  .stat:last-child{border-bottom:none;}
+  .stat .num{font-family:'Fraunces',serif;font-size:2.1rem;color:var(--copper-300);display:block;}
+  .stat .label{font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ash-300);}
+
+  /* ---------- MENU ---------- */
+  .menu-grid{margin-top:3.2rem;display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem;}
+  .menu-category{
+    background:var(--charcoal-900);border:1px solid var(--line);padding:2.2rem 2rem;border-radius:2px;
+    transition:border-color .4s, background .4s;
+  }
+  .menu-category:hover,.menu-category:focus-within{border-color:var(--copper-500);background:var(--charcoal-800);}
+  .menu-category.full{grid-column:span 2;}
+  .menu-cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:1.5rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);}
+  .menu-cat-head h3{font-size:1.3rem;color:var(--ivory-100);}
+  .menu-cat-head .num{font-family:'Space Mono',monospace;color:var(--copper-500);font-size:0.78rem;}
+  .dish-list{display:flex;flex-direction:column;gap:1.15rem;}
+  .dish-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;}
+  .dish-info{flex:1;min-width:0;}
+  .dish-name{color:var(--ivory-100);font-size:1rem;font-weight:600;}
+  .dish-name .veg{color:var(--copper-300);font-size:0.7rem;font-weight:700;margin-left:0.4rem;vertical-align:middle;border:1px solid var(--copper-500);padding:0.05rem 0.3rem;border-radius:2px;letter-spacing:0.04em;}
+  .dish-desc{display:block;color:var(--ash-300);font-size:0.86rem;margin-top:0.2rem;}
+  .dish-price{font-family:'Space Mono',monospace;color:var(--copper-300);font-size:0.94rem;white-space:nowrap;flex-shrink:0;}
+  .menu-note{margin-top:2rem;color:var(--ash-300);font-size:0.85rem;}
+  .menu-cta{margin-top:2.6rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.2rem;padding-top:2.2rem;border-top:1px solid var(--line);}
+  .menu-cta p{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--ivory-100);}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{margin-top:3.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+  .gallery-tile{
+    position:relative;border-radius:2px;overflow:hidden;aspect-ratio:4/5;
+    border:1px solid var(--line);
+  }
+  .gallery-tile.tall{grid-row:span 2;}
+  .g-bg{position:absolute;inset:0;transition:transform .6s var(--ease-out-expo);}
+  .gallery-tile:hover .g-bg{transform:scale(1.06);}
+  .gallery-tile:nth-child(1) .g-bg{background:radial-gradient(120% 90% at 30% 10%, rgba(240,131,77,0.5), transparent 60%), linear-gradient(160deg,#241C17,#120D0B);}
+  .gallery-tile:nth-child(2) .g-bg{background:radial-gradient(90% 70% at 70% 90%, rgba(216,154,115,0.45), transparent 65%), linear-gradient(200deg,#1E1611,#120D0B);}
+  .gallery-tile:nth-child(3) .g-bg{background:radial-gradient(100% 80% at 50% 0%, rgba(255,170,118,0.35), transparent 60%), linear-gradient(180deg,#251C17,#150F0C);}
+  .gallery-tile:nth-child(4) .g-bg{background:radial-gradient(90% 90% at 20% 90%, rgba(190,114,72,0.4), transparent 65%), linear-gradient(220deg,#1B1512,#120D0B);}
+  .gallery-tile:nth-child(5) .g-bg{background:radial-gradient(110% 80% at 80% 20%, rgba(240,131,77,0.35), transparent 60%), linear-gradient(160deg,#241C17,#150F0C);}
+  .gallery-tile:nth-child(6) .g-bg{background:radial-gradient(100% 100% at 50% 100%, rgba(216,154,115,0.4), transparent 65%), linear-gradient(200deg,#1E1611,#120D0B);}
+  .g-label{
+    position:absolute;left:1rem;bottom:1rem;font-family:'Space Mono',monospace;font-size:0.68rem;
+    letter-spacing:0.1em;text-transform:uppercase;color:var(--ivory-100);
+    background:rgba(18,13,11,0.55);padding:0.4rem 0.7rem;border:1px solid var(--line);backdrop-filter:blur(4px);
+  }
+  /* ---------- EXPERIENCE ---------- */
+  .exp-grid{margin-top:3.2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+  .exp-copy p{color:var(--ivory-300);font-size:1.04rem;margin-bottom:1.1rem;}
+  .chip-row{display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:1rem;}
+  .chip{
+    font-family:'Space Mono',monospace;font-size:0.76rem;letter-spacing:0.04em;
+    border:1px solid var(--line);padding:0.55rem 1rem;color:var(--ivory-300);border-radius:2px;
+  }
+  .rating-card{
+    border:1px solid var(--line);background:var(--charcoal-900);padding:2.4rem;border-radius:2px;text-align:center;
+  }
+  .rating-card .big{font-family:'Fraunces',serif;font-size:4rem;color:var(--copper-300);line-height:1;}
+  .rating-card .stars{color:var(--ember-300);letter-spacing:0.2em;margin-top:0.6rem;font-size:1.1rem;}
+  .rating-card .sub{margin-top:0.8rem;font-family:'Space Mono',monospace;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ash-300);}
+  .testimonial-grid{margin-top:3.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;padding-top:2.8rem;border-top:1px solid var(--line);}
+  .testimonial{border:1px solid var(--line);background:var(--charcoal-900);padding:1.8rem;border-radius:2px;}
+  .testimonial p{font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;color:var(--ivory-100);line-height:1.5;}
+  .testimonial .who{display:block;margin-top:1rem;font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--copper-300);}
+
+  /* ---------- RESERVE ---------- */
+  .reserve-grid{margin-top:3.2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+  .info-card{border:1px solid var(--line);background:var(--charcoal-900);padding:2.2rem;border-radius:2px;}
+  .info-row{display:flex;gap:1rem;padding:1.1rem 0;border-bottom:1px solid var(--line);}
+  .info-row:last-child{border-bottom:none;}
+  .info-row .k{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--copper-300);width:110px;flex-shrink:0;}
+  .info-row .v{color:var(--ivory-300);font-size:0.96rem;}
+  .info-row .v a{text-decoration:none;color:var(--ivory-100);border-bottom:1px solid var(--copper-500);}
+  .reserve-actions{display:flex;gap:1rem;margin-top:1.8rem;flex-wrap:wrap;}
+  .map-frame{border:1px solid var(--line);border-radius:2px;overflow:hidden;height:340px;filter:grayscale(0.3) contrast(1.05);}
+  .map-frame iframe{width:100%;height:100%;border:0;display:block;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);padding:3.5rem 0 2.2rem;}
+  .footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2.5rem;padding-bottom:2.4rem;}
+  .footer-brand .brand{font-size:1.5rem;}
+  .footer-brand p{margin-top:0.8rem;color:var(--ash-300);font-size:0.9rem;max-width:280px;}
+  .footer-links{display:flex;gap:4rem;flex-wrap:wrap;}
+  .footer-col h4{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--copper-300);margin-bottom:1rem;}
+  .footer-col a,.footer-col span{display:block;color:var(--ash-300);text-decoration:none;font-size:0.9rem;margin-bottom:0.6rem;}
+  .footer-col a:hover{color:var(--ivory-100);}
+  .footer-bottom{
+    padding-top:1.8rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+    flex-wrap:wrap;gap:1rem;color:var(--ash-300);font-size:0.8rem;font-family:'Space Mono',monospace;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .nav-links,.nav-right{display:none;}
+    .hamburger{display:block;}
+    .story-grid,.exp-grid,.reserve-grid{grid-template-columns:1fr;gap:2.4rem;}
+    .testimonial-grid{grid-template-columns:1fr;}
+    .stat-strip{border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:1.5rem;flex-direction:row;flex-wrap:wrap;}
+    .stat{flex:1 1 45%;border-bottom:none;padding:0.6rem 1rem 0.6rem 0;}
+    .menu-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-tile.tall{grid-row:span 1;}
+  }
+  @media (max-width:640px){
+    body{font-size:16px;}
+    .menu-grid{grid-template-columns:1fr;}
+    .menu-category.full{grid-column:span 1;}
+    .menu-cta{flex-direction:column;align-items:flex-start;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .hero-cta{flex-direction:column;width:100%;}
+    .hero-cta .btn{width:100%;}
+    .footer-top{flex-direction:column;}
+    .footer-links{gap:2.2rem;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .ember-dot,.divider::before,.scroll-cue .line{animation:none;}
+    .hero-eyebrow,.hero-title,.hero-subhead,.hero-cta,.reveal{opacity:1 !important;transform:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="brand">Copper <em>&amp;</em> Coal</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#story">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#experience">Experience</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:+919096323704">+91 90963 23704</a>
+      <a class="btn btn-primary btn-sm" href="#reserve">Reserve a Table</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#story">Story</a>
+  <a href="#menu">Menu</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#experience">Experience</a>
+  <a href="#reserve">Reserve</a>
+  <a class="nav-phone" href="tel:+919096323704">+91 90963 23704</a>
+</div>
+
+<main>
+
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-sky"></div>
+      <div class="hero-glow"></div>
+      <svg class="skyline" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#0E0A08">
+          <rect x="0" y="120" width="60" height="100"/>
+          <rect x="65" y="90" width="45" height="130"/>
+          <rect x="115" y="140" width="70" height="80"/>
+          <rect x="190" y="70" width="50" height="150"/>
+          <rect x="245" y="110" width="40" height="110"/>
+          <rect x="290" y="60" width="55" height="160"/>
+          <rect x="350" y="130" width="80" height="90"/>
+          <rect x="435" y="95" width="45" height="125"/>
+          <rect x="485" y="150" width="60" height="70"/>
+          <rect x="550" y="75" width="50" height="145"/>
+          <rect x="605" y="115" width="65" height="105"/>
+          <rect x="675" y="50" width="48" height="170"/>
+          <rect x="728" y="135" width="72" height="85"/>
+          <rect x="805" y="100" width="50" height="120"/>
+          <rect x="860" y="145" width="60" height="75"/>
+          <rect x="925" y="80" width="46" height="140"/>
+          <rect x="975" y="120" width="70" height="100"/>
+          <rect x="1050" y="65" width="52" height="155"/>
+          <rect x="1108" y="140" width="60" height="80"/>
+          <rect x="1172" y="95" width="45" height="125"/>
+          <rect x="1222" y="150" width="68" height="70"/>
+          <rect x="1295" y="75" width="50" height="145"/>
+          <rect x="1350" y="125" width="90" height="95"/>
+        </g>
+        <g fill="#F0834D" opacity="0.85">
+          <rect x="15" y="140" width="6" height="6" class="win"/>
+          <rect x="80" y="115" width="6" height="6" class="win"/>
+          <rect x="200" y="100" width="6" height="6" class="win"/>
+          <rect x="310" y="90" width="6" height="6" class="win"/>
+          <rect x="460" y="120" width="6" height="6" class="win"/>
+          <rect x="620" y="145" width="6" height="6" class="win"/>
+          <rect x="690" y="80" width="6" height="6" class="win"/>
+          <rect x="820" y="130" width="6" height="6" class="win"/>
+          <rect x="940" y="110" width="6" height="6" class="win"/>
+          <rect x="1065" y="95" width="6" height="6" class="win"/>
+          <rect x="1190" y="120" width="6" height="6" class="win"/>
+          <rect x="1310" y="105" width="6" height="6" class="win"/>
+        </g>
+      </svg>
+      <div class="embers" id="embers"></div>
+    </div>
+
+    <div class="hero-content">
+      <span class="eyebrow hero-eyebrow">Rooftop &middot; Live Fire &middot; Sky Bar &mdash; Nanded</span>
+      <h1 class="hero-title">Copper <em>&amp;</em> Coal</h1>
+      <p class="hero-subhead">A fourth-floor table where slow-built flavor meets the open flame — sushi, dim sum, live coal-fired mains and cocktails, four floors above the city.</p>
+      <div class="hero-cta">
+        <a href="#reserve" class="btn btn-primary">Reserve a Table</a>
+        <a href="#menu" class="btn btn-outline">See the Menu</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+  </section>
+
+  <section id="story">
+    <div class="section-inner">
+      <div class="section-head reveal-group">
+        <span class="eyebrow reveal">The Idea</span>
+        <h2 class="reveal">Two elements. One table.</h2>
+      </div>
+      <div class="story-grid">
+        <div class="story-copy reveal-group">
+          <p class="reveal">Copper carries heat gently — it's the metal a kitchen reaches for when a dish needs patience. Coal gives it fast, and fierce, and a little bit of char. Copper &amp; Coal was built on that contrast: a rooftop kitchen four floors above Nanded's VIP Road, where slow-built flavor meets the open flame, and the skyline does the rest of the decorating.</p>
+          <p class="reveal">The kitchen moves between two worlds — delicate sushi and steaming dim sum on one side, live coal-fired grills and mains on the other — with a bar pouring proper cocktails and a serious mocktail list in between. Good for a date, better with the whole family, best right as the sun goes down.</p>
+        </div>
+        <div class="stat-strip reveal-group">
+          <div class="stat reveal"><span class="num">4.8&nbsp;★</span><span class="label">Guest rating</span></div>
+          <div class="stat reveal"><span class="num">4th Fl.</span><span class="label">Open-air rooftop</span></div>
+          <div class="stat reveal"><span class="num">11–23</span><span class="label">Open daily, 11 AM – 11 PM</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="menu">
+    <div class="section-inner">
+      <div class="section-head reveal-group">
+        <span class="eyebrow reveal">On The Table</span>
+        <h2 class="reveal">A menu built for two kitchens.</h2>
+        <p class="lede reveal">Small plates, live fire and a proper bar — arranged for sharing, and built to work whether it's a date, a birthday, or the whole family.</p>
+      </div>
+
+      <div class="menu-grid reveal-group">
+
+        <div class="menu-category reveal">
+          <div class="menu-cat-head"><h3>Sushi &amp; Small Plates</h3><span class="num">01</span></div>
+          <div class="dish-list">
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Copper Roll<span class="veg">V</span></span><span class="dish-desc">Avocado, cream cheese, tempura crunch</span></div><span class="dish-price">₹425</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Salmon Nigiri</span><span class="dish-desc">Chef's cut, wasabi, pickled ginger · 2 pcs</span></div><span class="dish-price">₹380</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Chilli Garlic Edamame<span class="veg">V</span></span><span class="dish-desc">Steamed, sea salt</span></div><span class="dish-price">₹220</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Crispy Corn &amp; Water Chestnut<span class="veg">V</span></span><span class="dish-desc">Chilli mayo</span></div><span class="dish-price">₹260</span></div>
+          </div>
+        </div>
+
+        <div class="menu-category reveal">
+          <div class="menu-cat-head"><h3>Dim Sum &amp; Asian Grill</h3><span class="num">02</span></div>
+          <div class="dish-list">
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Chicken Har Gow</span><span class="dish-desc">Steamed, chive oil</span></div><span class="dish-price">₹340</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Prawn &amp; Chive Dumplings</span><span class="dish-desc">Pan-seared</span></div><span class="dish-price">₹410</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Sichuan Chilli Paneer<span class="veg">V</span></span><span class="dish-desc">Dry-tossed, spring onion</span></div><span class="dish-price">₹320</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Burnt Garlic Chicken Skewers</span><span class="dish-desc">Charcoal grill</span></div><span class="dish-price">₹390</span></div>
+          </div>
+        </div>
+
+        <div class="menu-category reveal">
+          <div class="menu-cat-head"><h3>Live Coal-Fired Mains</h3><span class="num">03</span></div>
+          <div class="dish-list">
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Coal-Fired Tandoori Prawns</span><span class="dish-desc">Charred lemon</span></div><span class="dish-price">₹650</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Smoked Butter Chicken</span><span class="dish-desc">Charcoal-finished, makhani</span></div><span class="dish-price">₹480</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Charred Lamb Chops</span><span class="dish-desc">Rosemary, coal ash rub</span></div><span class="dish-price">₹720</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Rooftop Grilled Vegetable Platter<span class="veg">V</span></span><span class="dish-desc">Seasonal, chimichurri</span></div><span class="dish-price">₹380</span></div>
+          </div>
+        </div>
+
+        <div class="menu-category reveal">
+          <div class="menu-cat-head"><h3>Bar &amp; Mocktails</h3><span class="num">04</span></div>
+          <div class="dish-list">
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Copper &amp; Coal Old Fashioned</span><span class="dish-desc">Smoked bourbon, bitters</span></div><span class="dish-price">₹450</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Smoked Whiskey Sour</span><span class="dish-desc">Charred orange</span></div><span class="dish-price">₹480</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Ember Mule<span class="veg">V</span></span><span class="dish-desc">Ginger, lime, soda · mocktail</span></div><span class="dish-price">₹280</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Sky High Spritz<span class="veg">V</span></span><span class="dish-desc">Elderflower, soda · mocktail</span></div><span class="dish-price">₹320</span></div>
+          </div>
+        </div>
+
+        <div class="menu-category full reveal">
+          <div class="menu-cat-head"><h3>Sweet Finish</h3><span class="num">05</span></div>
+          <div class="dish-list">
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Signature Tiramisu<span class="veg">V</span></span><span class="dish-desc">The one regulars order twice</span></div><span class="dish-price">₹280</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Burnt Basque Cheesecake<span class="veg">V</span></span><span class="dish-desc">Caramelised top</span></div><span class="dish-price">₹320</span></div>
+            <div class="dish-row"><div class="dish-info"><span class="dish-name">Dark Chocolate Coal<span class="veg">V</span></span><span class="dish-desc">Molten centre, vanilla ice cream</span></div><span class="dish-price">₹300</span></div>
+          </div>
+        </div>
+
+      </div>
+      <p class="menu-note">All prices in ₹ (INR), inclusive of taxes. V — vegetarian. Menu subject to seasonal availability.</p>
+      <div class="menu-cta">
+        <p>Ready to book your table?</p>
+        <a href="#reserve" class="btn btn-primary btn-sm">Reserve a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="gallery">
+    <div class="section-inner">
+      <div class="section-head reveal-group">
+        <span class="eyebrow reveal">A Look Around</span>
+        <h2 class="reveal">The room, from four floors up.</h2>
+      </div>
+      <div class="gallery-grid reveal-group">
+        <div class="gallery-tile tall reveal"><div class="g-bg"></div><span class="g-label">Rooftop at Dusk</span></div>
+        <div class="gallery-tile reveal"><div class="g-bg"></div><span class="g-label">The Bar</span></div>
+        <div class="gallery-tile reveal"><div class="g-bg"></div><span class="g-label">Sushi Counter</span></div>
+        <div class="gallery-tile reveal"><div class="g-bg"></div><span class="g-label">Dim Sum Spread</span></div>
+        <div class="gallery-tile tall reveal"><div class="g-bg"></div><span class="g-label">Live Fire Grill</span></div>
+        <div class="gallery-tile reveal"><div class="g-bg"></div><span class="g-label">Tiramisu</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="experience">
+    <div class="section-inner">
+      <div class="exp-grid">
+        <div class="exp-copy reveal-group">
+          <span class="eyebrow reveal">The Room</span>
+          <h2 class="reveal" style="margin-top:0.9rem;">Open sky, low light, good company.</h2>
+          <p class="reveal" style="margin-top:1.4rem;">Seating is open-air on the fourth floor, with the city doing most of the ambient lighting after dark. Service moves at an easy pace, the room reads as comfortable for families as it does for a late-night table, and regulars tend to order the same three things every time.</p>
+          <div class="chip-row reveal">
+            <span class="chip">Rooftop views</span>
+            <span class="chip">Sushi &amp; dim sum</span>
+            <span class="chip">Family friendly</span>
+            <span class="chip">Tiramisu favorite</span>
+          </div>
+        </div>
+        <div class="rating-card reveal-group">
+          <span class="big reveal">4.8</span>
+          <div class="stars reveal">★★★★★</div>
+          <div class="sub reveal">From 47+ Google reviews</div>
+        </div>
+      </div>
+
+      <div class="testimonial-grid reveal-group">
+        <div class="testimonial reveal">
+          <p>"The rooftop sushi was better than we expected for Nanded — this has become our Friday spot."</p>
+          <span class="who">Weekend Regular</span>
+        </div>
+        <div class="testimonial reveal">
+          <p>"Took the whole family for a birthday dinner. Kids loved the dim sum, we loved the view."</p>
+          <span class="who">Family Table</span>
+        </div>
+        <div class="testimonial reveal">
+          <p>"Ordered the tiramisu twice in one sitting. No regrets."</p>
+          <span class="who">Repeat Visitor</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section id="reserve">
+    <div class="section-inner">
+      <div class="section-head reveal-group">
+        <span class="eyebrow reveal">Reserve</span>
+        <h2 class="reveal">Book your table above the city.</h2>
+        <p class="lede reveal">Tables go quickly on weekend evenings — call or message ahead, especially for sunset seating.</p>
+      </div>
+
+      <div class="reserve-grid">
+        <div class="reveal-group">
+          <div class="info-card reveal">
+            <div class="info-row"><span class="k">Address</span><span class="v">4th Floor, Mahatma Phule Market, ITI Corner, VIP Road, Shivaji Nagar, Nanded, Maharashtra 431602</span></div>
+            <div class="info-row"><span class="k">Phone</span><span class="v"><a href="tel:+919096323704">+91 90963 23704</a></span></div>
+            <div class="info-row"><span class="k">Hours</span><span class="v">Open daily, 11:00 AM – 11:00 PM</span></div>
+          </div>
+          <div class="reserve-actions reveal">
+            <a href="tel:+919096323704" class="btn btn-primary">Call to Reserve</a>
+            <a href="https://wa.me/919096323704?text=Hi%20Copper%20%26%20Coal%2C%20I'd%20like%20to%20reserve%20a%20table." class="btn btn-outline" target="_blank" rel="noopener">WhatsApp Us</a>
+          </div>
+        </div>
+        <div class="map-frame reveal-group">
+          <iframe class="reveal" src="https://www.google.com/maps?q=19.1675269,77.304555&z=15&output=embed" title="Copper & Coal location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="section-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#hero" class="brand">Copper <em>&amp;</em> Coal</a>
+        <p>A rooftop restaurant and sky bar four floors above Nanded — live fire, sushi, dim sum and cocktails under open sky.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#story">Story</a>
+          <a href="#menu">Menu</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#experience">Experience</a>
+        </div>
+        <div class="footer-col">
+          <h4>Visit</h4>
+          <span>4th Floor, Mahatma Phule Market</span>
+          <span>VIP Road, Nanded, MH 431602</span>
+          <a href="https://www.google.com/maps/place/?q=place_id:ChIJ03gFOKrX0TsR0x8eW4-I3pI" target="_blank" rel="noopener">View on Google Maps</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="tel:+919096323704">+91 90963 23704</a>
+          <a href="https://wa.me/919096323704" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Copper &amp; Coal Restaurant &amp; Sky Bar, Nanded.</span>
+      <span>Rooftop · Live Fire · Sky Bar</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { animate, stagger, inView, scroll } from "https://cdn.jsdelivr.net/npm/motion@13/+esm";
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Nav scroll state */
+  const nav = document.getElementById('nav');
+  const setNav = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', setNav, { passive: true });
+  setNav();
+
+  /* Mobile menu */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('is-open');
+    mobileMenu.classList.toggle('is-open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    hamburger.classList.remove('is-open');
+    mobileMenu.classList.remove('is-open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* Ember particles */
+  const emberField = document.getElementById('embers');
+  const EMBER_COUNT = 16;
+  for (let i = 0; i < EMBER_COUNT; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'ember-dot';
+    const size = (2 + Math.random() * 3).toFixed(1);
+    const left = (Math.random() * 100).toFixed(1);
+    const dur = (7 + Math.random() * 8).toFixed(1);
+    const delay = (Math.random() * 10).toFixed(1);
+    const drift = (Math.random() * 60 - 30).toFixed(0);
+    dot.style.setProperty('--s', size + 'px');
+    dot.style.left = left + '%';
+    dot.style.setProperty('--dur', dur + 's');
+    dot.style.setProperty('--delay', delay + 's');
+    dot.style.setProperty('--drift', drift + 'px');
+    emberField.appendChild(dot);
+  }
+
+  if (!reduceMotion) {
+    /* Hero entrance sequence */
+    animate('.hero-eyebrow', { opacity: [0, 1], y: [12, 0] }, { duration: 0.8, easing: 'ease-out' });
+    animate('.hero-title', { opacity: [0, 1], y: [26, 0] }, { duration: 1, delay: 0.15, easing: [0.16, 1, 0.3, 1] });
+    animate('.hero-subhead', { opacity: [0, 1], y: [16, 0] }, { duration: 0.9, delay: 0.4, easing: 'ease-out' });
+    animate('.hero-cta', { opacity: [0, 1], y: [16, 0] }, { duration: 0.8, delay: 0.58, easing: 'ease-out' });
+
+    /* Hero glow recedes as you scroll past the rooftop */
+    const heroGlow = document.querySelector('.hero-glow');
+    const heroEl = document.getElementById('hero');
+    if (heroGlow && heroEl) {
+      scroll(
+        animate(heroGlow, { opacity: [1, 0.15], transform: ['translateX(-50%) translateY(0px)', 'translateX(-50%) translateY(-40px)'] }),
+        { target: heroEl, offset: ['start start', 'end start'] }
+      );
+    }
+
+    /* Section reveal-on-scroll, staggered */
+    document.querySelectorAll('.reveal-group').forEach((group) => {
+      const items = group.querySelectorAll('.reveal');
+      if (!items.length) return;
+      inView(group, () => {
+        animate(items, { opacity: [0, 1], y: [22, 0] }, { delay: stagger(0.07), duration: 0.7, easing: [0.16, 1, 0.3, 1] });
+      }, { margin: '-10% 0px -10% 0px' });
+    });
+  } else {
+    document.querySelectorAll('.reveal, .hero-eyebrow, .hero-title, .hero-subhead, .hero-cta').forEach(el => el.style.opacity = 1);
+  }
+</script>
+
+</body>
+</html>
